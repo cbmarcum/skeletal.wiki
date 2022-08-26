@@ -50,6 +50,9 @@ The next step is to create the template.
 
 Lazybones templates are simple zip files containing a directory structure and a bunch of files. How you create that zip file is up to you, but we're going to use the build that was created for us. It handles both the packaging and publishing of templates, so we don't have to worry about the details.
 
+To get a project layout to begin with we will use the [gradle init command](https://docs.gradle.org/current/userguide/build_init_plugin.html#build_init_plugin) to create a simple java application with Spock tests ..........
+
+
 So let's create a new template Java project with just a Gradle build file and some standard directories. First, create the directory `templates/simple-java/`. This is where our template files are going to go. Inside this new directory, add these files:
 
 * *README.md* - a text file that contains information about the template
