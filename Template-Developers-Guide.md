@@ -18,7 +18,33 @@ Fortunately this is dead easy because you can use Skeletal to set a project up f
 
     skeletal create lazybones-project my-lzb-templates
 
-and you'll get a simple [Gradle](http://www.gradle.org) build file with a directory into which you put your templates. The next step is to create the template.
+and you'll get top-level `my-lzb-templates` directory which contains a simple [Gradle](http://www.gradle.org) build file, gradle wrapper, a README.md, and a `templates` directory into which you put your templates. 
+
+    my-lzb-templates
+    |-- gradle
+    |   `-- wrapper
+    |       |-- gradle-wrapper.jar
+    |       `-- gradle-wrapper.properties
+    |-- templates
+    |-- build.gradle
+    |-- gradlew
+    |-- gradlew.bat
+    `-- README.md
+
+The `build.gradle` file contains a reference to the [Skeletal Gradle Plugin](https://github.com/cbmarcum/skeletal-gradle-plugin) which provides the packaging and publishing commands and some properties need for publishing.
+
+    plugins {
+        id "net.codebuilders.lazybones-templates" version "1.6.0"
+    }
+
+    import uk.co.cacoethes.gradle.tasks.SimpleManifestEntry
+
+    lazybones {
+        packageExclude "**/*.swp", "**/*.swo", "**/.gradle"
+        templateOwner = "<owner of templates in this project>"
+    }
+
+The next step is to create the template.
 
 ### Creating a Template
 
