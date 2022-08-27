@@ -5,7 +5,7 @@ This guide was copied from the original Lazybones [Template Developers Guide](ht
 
 Skeletal alone is just a tool that doesn't do much. It needs a solid selection of template packages to make it a compelling solution for developers' day-to-day needs. That's why we try to make it as easy as possible to develop and publish templates. This guide explains how to go about both steps.
 
-## Getting started
+## Getting Started
 
 The first thing you want to do is set up a build for your templates, because creating and publishing a template involves several steps:
 
@@ -31,7 +31,7 @@ and you'll get top-level `my-lzb-templates` directory which contains a simple [G
     |-- gradlew.bat
     `-- README.md
 
-The `build.gradle` file contains a reference to the [Skeletal Gradle Plugin](https://github.com/cbmarcum/skeletal-gradle-plugin) which provides the packaging and publishing commands and some properties needed for publishing.
+The `build.gradle` file applies the [Skeletal Gradle Plugin](https://github.com/cbmarcum/skeletal-gradle-plugin) which provides the packaging and publishing commands and some properties needed for publishing.
 
     plugins {
         id "net.codebuilders.lazybones-templates" version "1.6.0"
@@ -56,15 +56,15 @@ Create a new directory `templates/simple-java-spock-gradle`. from a shell in thi
 
     gradle init
 
-Answer the prompts
-Select type of project to generate: application
-Select implementation language: Java
-Split functionality across multiple subprojects?: no
-Select build script DSL: Groovy
-Generate build using new APIs and behavior: no
-Select test framework: Spock
-Project name: simple-java-spock-gradle
-Source package: org.example
+Answer the prompts:
+* Select type of project to generate: `application`
+* Select implementation language: `Java`
+* Split functionality across multiple subprojects?: `no`
+* Select build script DSL: `Groovy`
+* Generate build using new APIs and behavior: `no`
+* Select test framework: `Spock`
+* Project name: `simple-java-spock-gradle`
+* Source package: `org.example`
 
 You should end up with a project structure like this:
 
@@ -93,35 +93,53 @@ You should end up with a project structure like this:
     |-- gradlew.bat
     `-- settings.gradle
 
-In `simple-java-spock-gradle` create these files:
+In `simple-java-spock-gradle` create these files. See below for information on 
+their contents and you can reference our sample in the `lazybones-templates` 
+templates
 
-* *README.md* - a text file that contains information about the template
-* *VERSION* - a text file containing the current version number of the template
+* *README.md* - a text file that contains information about the template.
+* *VERSION* - a text file containing the current version number of the template.
 * *DESCRIPTION* - a text file containing the description of the template
 
 Adding an empty `.retain` file in a template allows us to include empty directories in both a git repository and the template zip. The build simply excludes `.retain` files when packaging the template while maintaining the directory structure. Since the `.retain` files can be empty, a simple `touch src/main/java/.retain` is sufficient.
+
 Add empty `.retain` files as shown here:
 
-* *src/main/resources/.retain*
-* *src/test/resources/.retain*
+* *app/src/main/resources/.retain*
+* *app/src/test/resources/.retain*
 
 ............
 
-The `build.gradle` file is part of this template project and just contains:
+The `app/build.gradle` file is part of this template project and just contains:
 
-    apply plugin: "java"
-
-    group = "org.example"
-    version = "0.1"
+    plugins {
+        id 'groovy'
+        id 'application'
+    }
 
     repositories {
         mavenCentral()
     }
 
     dependencies {
+        testImplementation 'org.codehaus.groovy:groovy:3.0.10'
+        testImplementation 'org.spockframework:spock-core:2.1-groovy-3.0'
+        testImplementation 'junit:junit:4.13.2'
+        implementation 'com.google.guava:guava:31.0.1-jre'
     }
 
-The `VERSION` file is required by the build, because that's how the build knows what the current version of the template is. Just put any version string into the file:
+    application {
+        mainClass = 'org.example.App'
+    }
+
+    tasks.named('test') {
+        // Use JUnit Platform for unit tests.
+        useJUnitPlatform()
+    }
+
+The `VERSION` file is required by the build, because that's how the build 
+knows what the current version of the template is. Just put any version string 
+into the file:
 
     1.0-SNAPSHOT
 
@@ -135,19 +153,32 @@ As with the VERSION file, no quotes or markup, just text.
 
 Finally, `README.md` contains some information about the template. Remember that this is displayed immediately after a new project is created from the template, so it should offer some guidance on what the template provides and what steps to take next with the new project. Add this to the file:
 
-    Simple Java project template
-    ------------------------------
+    Simple Java Spock Gradle Application Project
+    --------------------------------------------
 
-    You have just created a basic Java application. It provides a standard
-    project structure and a basic Gradle build. Simply add your source files
-    to `src/main/java`, your test cases to `src/test/java` and then you will
-    be able to build your project with
+    You have just created a simple Java application.
+    There is a standard project structure for source code and tests.
+    Simply add your source files to `app/src/main/java`, your test cases
+    to `app/src/test/groovy` and see below for running your application.
 
-        gradle build
-        gradle compile
-        gradle test
+    ## Using the project:
+    1. Add any dependencies to build.gradle.
+    2. Add logic to ${project_class_name}.groovy.
 
-    Don't forget to add any extra JAR dependencies to `build.gradle`!
+    ## Building the Extension
+    - Clean and build archives for distribution:
+    ```
+    ./gradlew assemble
+    ```
+    - Clean and build an install directory with a runnable project unpacked:
+    ```
+    ./gradlew installDist
+    ```
+
+
+
+
+
 
 Although the README is not required, you really should include one. It doesn't have to be Markdown either or have a file extension. We just happen to like the Markdown syntax and the way that GitHub handles files with an `md` extension.
 
