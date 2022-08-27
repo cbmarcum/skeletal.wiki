@@ -99,7 +99,7 @@ In `simple-java-spock-gradle` create these files:
 * *VERSION* - a text file containing the current version number of the template
 * *DESCRIPTION* - a text file containing the description of the template
 
-Adding an empty `.retain` file in a template allow us to include empty directories in both a git repository and the template zip. The build simply excludes `.retain` files when packaging the template while maintaining the directory structure. Since the `.retain` files can be empty, a simple `touch src/main/java/.retain` is sufficient.
+Adding an empty `.retain` file in a template allows us to include empty directories in both a git repository and the template zip. The build simply excludes `.retain` files when packaging the template while maintaining the directory structure. Since the `.retain` files can be empty, a simple `touch src/main/java/.retain` is sufficient.
 Add empty `.retain` files as shown here:
 
 * *src/main/resources/.retain*
