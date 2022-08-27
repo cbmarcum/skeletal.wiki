@@ -31,7 +31,7 @@ and you'll get top-level `my-lzb-templates` directory which contains a simple [G
     |-- gradlew.bat
     `-- README.md
 
-The `build.gradle` file contains a reference to the [Skeletal Gradle Plugin](https://github.com/cbmarcum/skeletal-gradle-plugin) which provides the packaging and publishing commands and some properties need for publishing.
+The `build.gradle` file contains a reference to the [Skeletal Gradle Plugin](https://github.com/cbmarcum/skeletal-gradle-plugin) which provides the packaging and publishing commands and some properties needed for publishing.
 
     plugins {
         id "net.codebuilders.lazybones-templates" version "1.6.0"
@@ -50,21 +50,62 @@ The next step is to create the template.
 
 Lazybones templates are simple zip files containing a directory structure and a bunch of files. How you create that zip file is up to you, but we're going to use the build that was created for us. It handles both the packaging and publishing of templates, so we don't have to worry about the details.
 
-To get a project layout to begin with, we will use the [gradle init command](https://docs.gradle.org/current/userguide/build_init_plugin.html#build_init_plugin) to create a simple [Java](https://www.java.com/) application with [Spock](https://spockframework.org/) tests and a Gradle build. We are using a template naming convention of `type`-`language`-......
+To get a project layout to begin with, we will use the [gradle init command](https://docs.gradle.org/current/userguide/build_init_plugin.html#build_init_plugin) to create a simple [Java](https://www.java.com/) application with [Spock](https://spockframework.org/) tests and a Gradle build. We are using a template naming convention of `app type`-`language`-`test type`-`build tool` to differentiate between templates but you can use whatever suites your needs.
 
+Create a new directory `templates/simple-java-spock-gradle`. from a shell in this directory:
 
-So let's create a new template Java project with just a Gradle build file and some standard directories. First, create the directory `templates/simple-java/`. This is where our template files are going to go. Inside this new directory, add these files:
+    gradle init
+
+Answer the prompts
+Select type of project to generate: application
+Select implementation language: Java
+Split functionality across multiple subprojects?: no
+Select build script DSL: Groovy
+Generate build using new APIs and behavior: no
+Select test framework: Spock
+Project name: simple-java-spock-gradle
+Source package: org.example
+
+You should end up with a project structure like this:
+
+    |-- app
+    |   |-- src
+    |   |   |-- main
+    |   |   |   |-- java
+    |   |   |   |   `-- org
+    |   |   |   |       `-- example
+    |   |   |   |           `-- App.java
+    |   |   |   `-- resources
+    |   |   `-- test
+    |   |       |-- groovy
+    |   |       |   `-- org
+    |   |       |       `-- example
+    |   |       |           `-- AppTest.groovy
+    |   |       `-- resources
+    |   `-- build.gradle
+    |-- gradle
+    |   `-- wrapper
+    |       |-- gradle-wrapper.jar
+    |       `-- gradle-wrapper.properties
+    |-- .gitattributes
+    |-- .gitignore
+    |-- gradlew
+    |-- gradlew.bat
+    `-- settings.gradle
+
+In `simple-java-spock-gradle` create these files:
 
 * *README.md* - a text file that contains information about the template
 * *VERSION* - a text file containing the current version number of the template
 * *DESCRIPTION* - a text file containing the description of the template
-* *build.gradle* - the build file for building this new project
-* *src/main/java/.retain*
+
+Adding an empty `.retain` file in a template allow us to include empty directories in both a git repository and the template zip. The build simply excludes `.retain` files when packaging the template while maintaining the directory structure. Since the `.retain` files can be empty, a simple `touch src/main/java/.retain` is sufficient.
+Add empty `.retain` files as shown here:
+
 * *src/main/resources/.retain*
-* *src/test/java/.retain*
 * *src/test/resources/.retain*
 
-The `.retain` files allow us to include empty directories in both a git repository and the template zip. The build simply excludes `.retain` files when packaging the template while maintaining the directory structure. Note that the `.retain` files can be empty, so a simple `touch src/main/java/.retain` is sufficient.
+............
 
 The `build.gradle` file is part of this template project and just contains:
 
