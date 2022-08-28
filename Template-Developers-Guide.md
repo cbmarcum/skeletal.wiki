@@ -3,7 +3,17 @@ This guide was copied from the original Lazybones [Template Developers Guide](ht
 
 ## Introduction
 
-Skeletal alone is just a tool that doesn't do much. It needs a solid selection of template packages to make it a compelling solution for developers' day-to-day needs. That's why we try to make it as easy as possible to develop and publish templates. This guide explains how to go about both steps.
+Skeletal alone is just a tool that doesn't do much. It needs a solid selection 
+of template packages to make it a compelling solution for developers' 
+day-to-day needs. That's why we try to make it as easy as possible to develop 
+and publish templates. This guide explains how to go about both steps.
+
+Many software frameworks today have online configurators or command line applications 
+to create skeleton projects. What many do not have is a subtemplate feature for 
+adding more specific class types like controllers, services, etc. that you end up 
+creating manually or copying from another project. Skeletal allows you to easily 
+start with one of these framework skeletons add more of your common code and 
+create a more useful project template that can also contain subtemplates as well.
 
 ## Getting Started
 
@@ -14,7 +24,7 @@ The first thing you want to do is set up a build for your templates, because cre
 3. Package the template structure into a zip, filtering out `.retain`, `VERSION`, and `DESCRIPTION` files
 4. Publish the zip file to a repository by copying the manifest file and zip files to a file or http(s) URL.
 
-Fortunately this is dead easy because you can use Skeletal to set a project up for you! Simply run
+Fortunately this is very easy because you can use Skeletal to set a project up for you! Simply run
 
     skeletal create lazybones-project my-lzb-templates
 
@@ -174,11 +184,6 @@ Finally, `README.md` contains some information about the template. Remember that
     ```
     ./gradlew installDist
     ```
-
-
-
-
-
 
 Although the README is not required, you really should include one. It doesn't have to be Markdown either or have a file extension. We just happen to like the Markdown syntax and the way that GitHub handles files with an `md` extension.
 
