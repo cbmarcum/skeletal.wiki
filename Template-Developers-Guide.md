@@ -160,7 +160,7 @@ The `VERSION` file is required by the build, because that's how the build
 knows what the current version of the template is. Just put any version string 
 into the file:
 
-    1.0-SNAPSHOT
+    0.1.0
 
 No quotes. No markup. Just the version text. Note that the build excludes this 
 file from the template zip as the version is included in the zip file's name.
@@ -246,8 +246,8 @@ time, we modify `build.gradle` slightly:
         id 'application'
     }
 
-    group = "${group}"
-    version = "${version}"
+    group = "${project_group}"
+    version = "${project_version}"
 
     repositories {
         mavenCentral()
@@ -262,7 +262,7 @@ and then add a post-install script, `lazybones.groovy`, in the root of the templ
     props.project_group = ask("Define value for 'group' [org.example]: ", "org.example", "group")
     props.project_version = ask("Define value for 'version' [0.1.0]: ", "0.1.0", "version")
 
-    processTemplates 'build.gradle', props
+    processTemplates('app/build.gradle', props)
 
 The first parameter to ask() is the user prompt message. The second is a default 
 value to use if the user hits enter without providing a value.  The third is a 
@@ -271,9 +271,17 @@ be used instead of prompting the user for one.
 
 Passing parameters to the script binding looks like `-P<param>=<value>`
 
-    skeletal create simple-java-spock-gradle my-java-app -Pgroup=net.codebuilders -Pversion=1.0-SNAPSHOT
+    skeletal create simple-java-spock-gradle 0.1.0 my-java-app -Pgroup=net.codebuilders -Pversion=1.0-SNAPSHOT
 
 If you provide them all, you get non-interactive creation of projects from templates.
+
+Since we ran the build file through `processTemplates`, If you look in your 
+new `my-java-app/app/build.gradle` you should see group and version updated:
+
+    ...
+    group = "net.codebuilders"
+    version = "1.0-SNAPSHOT"
+    ...
 
 Another useful method available to post-install scripts is `transformText()`. 
 It's common for scripts to convert strings between camel case (for class names 
