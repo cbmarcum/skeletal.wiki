@@ -129,7 +129,7 @@ Add empty `.retain` files as shown here:
 * *app/src/main/resources/.retain*
 * *app/src/test/resources/.retain*
 
-The `app/build.gradle` file is part of this template project and just contains:
+The `app/build.gradle` file is part of this template project and contains:
 
     plugins {
         id 'groovy'
@@ -172,10 +172,10 @@ during the `skeletal list` command. Just put a description string into the file:
 
 As with the VERSION file, no quotes or markup, just text.
 
-Finally, `README.md` contains some information about the template. Remember 
-that this is displayed immediately after a new project is created from the 
-template, so it should offer some guidance on what the template provides and 
-what steps to take next with the new project. Add this to the file:
+Finally, `README.md` contains some information about the template. This is 
+displayed immediately after a new project is created from the template, so it 
+should offer some guidance on what the template provides and what steps to 
+take next with the new project. Add this to the file:
 
     Simple Java Spock Gradle Application Project
     --------------------------------------------
@@ -202,6 +202,15 @@ what steps to take next with the new project. Add this to the file:
 Although the README is not required, you really should include one. It doesn't 
 have to be Markdown either or have a file extension. We just happen to like the 
 Markdown syntax and the way that GitHub handles files with an `md` extension.
+
+We didn't include it here, but we often include a graphical view of the 
+directory structure in the initial `README.md` created using the tree command. 
+This makes it easy for the user of the template to see where everything is 
+without hunting through the directories.
+
+    tree -a --dirsfirst --charset nwildner
+
+You can see the full `README.md` in `lazybones-templates/templates/simple-java-spock-gradle`.
 
 We could simply leave the template as it is, but wouldn't it be great if the 
 user could set the group ID and version for the project at creation time? That 
@@ -297,6 +306,132 @@ perhaps), lower-case hyphenated (for directory names), and other forms. The
 The `from` and `to` arguments are both required and must be one of the `NameType` 
 enum values: `CAMEL_CASE` ("MyClass"), `PROPERTY` ("myClass"), 
 `HYPHENATED` ("my-class"), or `NATURAL` ("My Class")
+
+We will use this later in the final script to guess the project class name from 
+the project directory and the project name from that prior to the ask() prompts.
+
+Before we get back to the `lazybones.groovy` script let's take care of a 
+directory issue.  When we created the project files from `gradle init` we used 
+a package `org.example` which added those as `org/example` subdirectories 
+under `src/main/java` and `src/test/groovy` and where the `App.java` and 
+`AppTest.groovy` are respectively. We're going to use the script to create new 
+package directories at creation, so we can remove them from our template by 
+moving the two classes up to `src/main/java` and `src/test/groovy` and deleting 
+the `org/example` directories.
+
+Edit `App.java` and change the package and class name like shown:
+
+    package ${project_package};
+
+    public class ${project_class_name} {
+
+        public String getGreeting() {
+            return "Hello World!";
+        }
+
+        public static void main(String[] args) {
+            System.out.println(new ${project_class_name}().getGreeting());
+        }
+    }
+
+We like to use the Spock naming convention of *Spec instead of test, so we will 
+rename `AppTest.groovy` to `AppSpec.groovy` and then edit as shown:
+
+    package ${project_package}
+
+    import spock.lang.Specification
+
+    class ${project_class_name}Spec extends Specification {
+        def "application has a greeting"() {
+            setup:
+            def app = new ${project_class_name}()
+
+            when:
+            def result = app.greeting
+
+            then:
+            result != null
+        }
+    }
+
+Now that the project package and class name are variables we need to edit 
+`build.gradle` and make one more change to mainClass:
+
+    mainClass = '${project_package}.${project_class_name}'
+
+The same for `settings.gradle`:
+
+    rootProject.name = '${project_name}'
+
+Now edit the `lazybones.groovy` like this:
+
+    import uk.co.cacoethes.util.NameType
+    import org.apache.commons.io.FileUtils
+
+    Map props = [:]
+
+    if (projectDir.name =~ /\-/) {
+        props.project_class_name = transformText(projectDir.name, from: NameType.HYPHENATED, to: NameType.CAMEL_CASE)
+    } else {
+        props.project_class_name = transformText(projectDir.name, from: NameType.PROPERTY, to: NameType.CAMEL_CASE)
+    }
+    props.project_name = transformText(props.project_class_name, from: NameType.CAMEL_CASE, to: NameType.HYPHENATED)
+    props.project_group = ask("Define value for 'group' [org.example]: ", "org.example", "group")
+    props.project_name = ask("Define value for 'artifactId' [" + props.project_name + "]: ", props.project_name , "artifactId")
+    props.project_version = ask("Define value for 'version' [0.1.0]: ", "0.1.0", "version")
+    props.project_package = ask("Define value for 'package' [" + props.project_group + "]: ", props.project_group, "package")
+    props.project_class_name = ask("Define value for 'className' [" + props.project_class_name + "]: ", props.project_class_name, "className").capitalize()
+    props.project_property_name = transformText(props.project_class_name, from: NameType.CAMEL_CASE, to: NameType.PROPERTY)
+    props.project_capitalized_name = props.project_property_name.capitalize()
+    String packagePath = props.project_package.replace('.' as char, '/' as char)
+    props.package_path = packagePath
+
+    processTemplates('README.md', props)
+    processTemplates('app/build.gradle', props)
+    processTemplates('settings.gradle', props)
+    processTemplates('gradle.properties', props)
+    processTemplates('app/src/main/java/*.java', props)
+    processTemplates('app/src/test/groovy/*.groovy', props)
+
+    File mainSources = new File(projectDir, 'app/src/main/java')
+    File testSources = new File(projectDir, 'app/src/test/groovy')
+
+    File mainSourcesPath = new File(mainSources, packagePath)
+    mainSourcesPath.mkdirs()
+    File testSourcesPath = new File(testSources, packagePath)
+    testSourcesPath.mkdirs()
+
+    def renameFile = { File from, String path ->
+        if (from.file) {
+            File to = new File(path)
+            to.parentFile.mkdirs()
+            FileUtils.moveFile(from, to)
+        }
+    }
+
+    mainSources.eachFile { File file ->
+        renameFile(file, mainSourcesPath.absolutePath + '/' + file.name)
+    }
+    testSources.eachFile { File file ->
+        renameFile(file, testSourcesPath.absolutePath + '/' + props.project_capitalized_name + file.name)
+    }
+
+    renameFile(new File(mainSourcesPath, 'App.java'), mainSourcesPath.absolutePath + '/' + props.project_class_name + ".java")
+    renameFile(new File(testSourcesPath, 'AppSpec.java'), testSourcesPath.absolutePath + '/' + props.project_class_name + "Spec" + ".groovy")
+
+In the first `if/else` statement we make an educated guess about the project class 
+name based on the directory given to create and use `transformText()` to make 
+it `CAMEL_CASE`.
+
+Then we use the class name and `transformText()` again to make a `HYPHENATED` 
+project name.
+
+Then we use these guesses as defaults when asking the user for their values next. 
+This pattern continues until we have all the information we need to `processTemplates()` 
+on all the files that have variables to replace.
+
+Finally, we rename our sources to move them into the package directory structure and 
+then rename the application class and test class.
 
 Once the template is ready, it's time to try it out and publish it.
 
