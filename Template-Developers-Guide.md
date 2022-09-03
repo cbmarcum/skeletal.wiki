@@ -449,10 +449,12 @@ on all the files that have variables to replace.
 Finally, we rename our sources to move them into the package directory structure and 
 then rename the application class and test class.
 
-To test, [install the template](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#install-a-template-in-cache) 
-again, [create the test project](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#create-a-test-project) 
-per the instructions, [build and run the distribution](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#build-and-run-the-distribution)
-and then [cleanup](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#cleanup)
+## Install into Cache and Test
+This is now covered in the [[Template Testing Companion]] document.
+To test, [install the template](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#installing-a-template-in-cache) 
+again, [create the test project](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#creating-a-test-project) 
+per the instructions, [build and run the distribution](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#building-and-running-the-distribution)
+and then [cleanup](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#cleaning-up)
 the cache and test project.
 
 Once the template is ready, it's time to publish it.
@@ -488,7 +490,7 @@ To use this name in the Gradle tasks, we simply camel-case it:
 `SimpleJavaSpockGradle`. Of course, this means your directories should use 
 hyphenated notation rather than camel-case.
 
-See [installing a template in cache](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#install-a-template-in-cache).
+See [installing a template in cache](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#installing-a-template-in-cache).
 
 If the rules for converting between camel-case and hyphenated forms don't suit your template name, for example if you separate numbers with hyphens ('javaee-7'), then you can use hyphens in the task name:
 
