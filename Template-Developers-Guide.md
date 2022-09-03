@@ -1,5 +1,5 @@
 ## Credits
-This guide was copied from the original Lazybones [Template Developers Guide](https://github.com/pledbrook/lazybones/wiki/Template-developers-guide) by Peter Ledbrook and updated for this Skeletal fork of that project.
+This guide was copied from the original Lazybones [Template Developer's Guide](https://github.com/pledbrook/lazybones/wiki/Template-developers-guide) by Peter Ledbrook and updated for this Skeletal fork of that project.
 
 ## Introduction
 
@@ -355,9 +355,19 @@ rename `AppTest.groovy` to `AppSpec.groovy` and then edit as shown:
     }
 
 Now that the project package and class name are variables we need to edit 
-`build.gradle` and make one more change to mainClass:
+`build.gradle` and use variables for the main class. We will also add 
+settings for the jar archive basename and application name which is the 
+command that gets ran. These would have both defaulted to `app` since that 
+is the subproject we are working in.
 
-    mainClass = '${project_package}.${project_class_name}'
+    jar {
+        archiveBaseName = '${project_name}'
+    }
+
+    application {
+        mainClass = '${project_package}.${project_class_name}'
+        applicationName = '${project_name}'
+    }
 
 The same for `settings.gradle`:
 
