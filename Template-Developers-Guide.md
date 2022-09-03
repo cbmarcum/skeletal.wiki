@@ -278,7 +278,11 @@ value to use if the user hits enter without providing a value.  The third is a
 property name in the script binding that if provided on the command line will 
 be used instead of prompting the user for one.
 
+To try the template, [install the template to cache](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#install-a-template-in-cache)
+
 Passing parameters to the script binding looks like `-P<param>=<value>`
+
+From a directory to create the test project in, create the test project:
 
     skeletal create simple-java-spock-gradle 0.1.0 my-java-app -Pgroup=net.codebuilders -Pversion=1.0-SNAPSHOT
 
@@ -291,6 +295,8 @@ new `my-java-app/app/build.gradle` you should see group and version updated:
     group = "net.codebuilders"
     version = "1.0-SNAPSHOT"
     ...
+
+Before continuing [cleanup the cache and test project](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#cleanup).
 
 Another useful method available to post-install scripts is `transformText()`. 
 It's common for scripts to convert strings between camel case (for class names 
@@ -443,7 +449,13 @@ on all the files that have variables to replace.
 Finally, we rename our sources to move them into the package directory structure and 
 then rename the application class and test class.
 
-Once the template is ready, it's time to try it out and publish it.
+Test the template again [install the template](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#install-a-template-in-cache) 
+again, [create the test project](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#create-a-test-project) 
+per the instructions, [build and run the distribution]()https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#build-and-run-the-distribution
+and then [cleanup](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#cleanup)
+the cache and test project.
+
+Once the template is ready, it's time to publish it.
 
 ### Packaging, Installing and Publishing
 
