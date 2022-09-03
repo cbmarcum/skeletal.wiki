@@ -25,7 +25,11 @@ cache `$HOME/./skeletal/templates` but you can install them directly with the
     $ ./gradlew installTemplateSimpleJavaSpockGradle
 
 ## Create a Test Project
-From a directory to create a test project in:
+Use the installed `simple-java-spock-gradle` version `0.1.0` template to create 
+a `my-java-app` project with group `net.codebuilders`, archiveId `java-app`, and 
+version `1.0-SNAPSHOT`. We used the script binding variable `artifactId` for 
+the project name in `lazybones.groovy` and used that for the archive name and 
+application command in the template. From a directory to create a test project in:
 
     $ skeletal create simple-java-spock-gradle 0.1.0 my-java-app -Pgroup=net.codebuilders -ParchiveId=java-app -Pversion=1.0-SNAPSHOT
 
@@ -36,12 +40,23 @@ Change to application directory and run tests:
 
     $ ./gradlew check
 
-## Build and Run a Distribution
+You can see the test report in `app/build/reports/tests/test/index.html`
+
+## Build and Run the Distribution
+The `instalDist` task will create an "installed" unpacked distribution within the 
+build.
 
     $ ./gradlew installDist
 
+Change directory into the distribution:
+
     $ cd app/build/install/java-app
+
+Run the application using the `java-app` script.
 
     $ bin/java-app
     Hello World!
 
+## Cleanup
+To prepare for more development and testing you can delete the test application 
+and the template from the Skeletal cache.
