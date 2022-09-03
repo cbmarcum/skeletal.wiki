@@ -15,6 +15,9 @@ creating manually or copying from another project. Skeletal allows you to easily
 start with one of these framework skeletons and add more of your common code and 
 create a more useful project template that can also contain subtemplates as well.
 
+Instructions in this guide also refer to the [[Template Testing Companion]] 
+for testing templates.
+
 ## Getting Started
 
 The first thing you want to do is set up a build for your templates, because creating and publishing a template involves several steps:
@@ -296,7 +299,7 @@ new `my-java-app/app/build.gradle` you should see group and version updated:
     version = "1.0-SNAPSHOT"
     ...
 
-Before continuing [cleanup the cache and test project](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#cleanup).
+Before continuing [cleanup the cache and test project](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#cleaning-up).
 
 Another useful method available to post-install scripts is `transformText()`. 
 It's common for scripts to convert strings between camel case (for class names 
@@ -449,7 +452,7 @@ on all the files that have variables to replace.
 Finally, we rename our sources to move them into the package directory structure and 
 then rename the application class and test class.
 
-## Install into Cache and Test
+### Install into Cache and Test
 This is now covered in the [[Template Testing Companion]] document.
 To test, [install the template](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#installing-a-template-in-cache) 
 again, [create the test project](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#creating-a-test-project) 
@@ -478,10 +481,11 @@ The relevant Gradle tasks are:
 * `publishTemplate<Name>`
 * `publishAllTemplates`
 
-The packaging tasks aren't often used, so we'll skip over those right now. But 
-installing the templates in your local cache is important so that you can easily 
-test them before publication. You can do this on a per-template basis, or simply 
-install all the templates from your `templates` directory.
+The packaging tasks aren't often used by themselves, so we'll skip over those 
+right now. But installing the templates in your local cache is important so 
+that you can easily test them before publication. You can do this on a 
+per-template basis, or simply install all the templates from your `templates` 
+directory.
 
 If you want to execute a task for a particular template, the `<Name>` in 
 the above tasks is derived from the name of the template, which comes from 
@@ -492,56 +496,49 @@ hyphenated notation rather than camel-case.
 
 See [installing a template in cache](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#installing-a-template-in-cache).
 
-If the rules for converting between camel-case and hyphenated forms don't suit your template name, for example if you separate numbers with hyphens ('javaee-7'), then you can use hyphens in the task name:
+If the rules for converting between camel-case and hyphenated forms don't suit 
+your template name, for example if you separate numbers with hyphens ('javaee-7'), 
+then you can use hyphens in the task name:
 
     ./gradlew packageTemplate-javaee-7
 
-Once you're happy with the template, you can publish it to a Bintray repository. To do that, you have to configure the build. If you have a look at `build.gradle`, you'll see this section (+ some comments):
+Once you're happy with the template, you can publish it for a simple URL 
+repository. To do that, you have to configure the build. If you have a look at 
+`my-lzb-templates/build.gradle`, you'll see this section:
 
     lazybones {
-        // Pre version 1.1 of the Lazybones Gradle plugin, you needed
-        // to specify this property:
-        //     repositoryUrl = "https://api.bintray.com/content/<account>/<templates-repo>"
-        // instead of `repositoryName`
-        repositoryName = "<account>/<repo>"             // e.g. "pledbrook/lazybones-templates"
-        repositoryUsername = "your_bintray_username"
-        repositoryApiKey = "your_bintray_api_key"
-
-        // These are required for open source packages
-        licenses = ["Apache-2.0"]
-        vcsUrl = "https://github.com/pledbrook/lazybones/tree/master/lazybones-templates"
+        ...
+        templateOwner = "Skeletal Project"
     }
 
-As you can see, the repository name, username, and API key properties need to be set up properly. You can hard-code the repository name in the build file (just replace `<account>` and `<repo>` appropriately), but the username and API key shouldn't be included in a file that will probably go into version control.
+`templateOwner` is used in the manifest file as the template owner or creator. 
+This owner is used for all templates published from this lazybones project.
 
-Instead, create a `gradle.properties` file in the root of the project (not the root of the `simple-java` template, but the overall project directory) and put the following into it:
+Since the manifest file is comma seperated, if you have a comma in the owner 
+you need to surround the double-quotes with single-quotes so the double-quotes 
+are included in the manifest like:
 
-    bintrayUsername=someone
-    bintrayApiKey=sfhakfh2948th9ghagh4gh30948g93hg
+    templateOwner = '"Code Builders, LLC"'
 
-Of course, put your actual username and key in there! Then update `build.gradle` with:
+To publish the template and create the manifest file:
 
-    lazybones {
-        repositoryName = "..."
-        repositoryUsername = project.bintrayUsername
-        repositoryApiKey = project.bintrayApiKey
-    }
+    ./gradlew publishTemplateSimpleJavaSpockGradle
 
-So now the repository credentials are being initialised from the (non-SCM-controlled) properties file.
+This will create the zip archive and a `skeletal-manifest.txt` file. This manifest 
+is a simple CSV formatted text file with an entry for each template published.
 
-Bintray adds a couple of extra restrictions on publishing if you are using the open source hosting. If that's the case, you will need to add `licenses` and `vcsUrl` properties to the Lazybones configuration block. The assumption here is that all templates in a project are licensed under the same OSS licence and the `vcsUrl` property points to the host source repository for the whole project.
+    name,version,owner,description
+    simple-java-spock-gradle-template,1.0,Skeletal Project,A simple Java Spock Gradle project template
 
-Before you can successfully publish to Bintray, you of course have to have an account. You also have to set up a repository, which you can do through the Bintray web UI. Once that's done, you can run 
-
-    ./gradlew publishTemplateSimpleJava
-
-to make it available to all and sundry! Don't forget to go to the Bintray UI in order to finalise the publication. You can also send an inclusion request for your package to `pledbrook/lazybones-templates`. If accepted, your template will automatically appear in the `lazybones list` command.
 
 ### Fine-tuning the Packaging
 
-(Since version 1.2 of the Gradle plugin)
-
-The packaging process is by default rather dumb. It will include all files and directories in the target template directory except for a few hard-coded exceptions (the VERSION and .retain files for example). That leaves a lot of scope for accidentally including temporary files in the package! To help you avoid that, the plugin allows you to specify a set of extra exclusions using Ant-style paths:
+The packaging process is by default rather dumb. It will include all files and 
+directories in the target template directory except for a few hard-coded 
+exceptions (the DESCRIPTION, VERSION, and .retain files for example). That 
+leaves a lot of scope for accidentally including temporary files in the 
+package! To help you avoid that, the plugin allows you to specify a set of 
+extra exclusions using [Apache Ant-style patterns](https://ant.apache.org/manual/dirtasks.html#patterns).
 
     lazybones {
         packageExclude "**/*.swp", ".gradle", "build"
@@ -577,6 +574,14 @@ As with package exclusions, you can also specify file modes on a per-template ba
 Again, the template-specific settings replace the global ones for that particular template.
 
 That's it for the getting started guide. You've created a template, tested it, and finally published it to Bintray. For the rest of the guide we'll look at the template creation in more detail.
+
+## Simple URL Repositories
+
+In a break from the original Lazybones project and their use of Bintray for 
+repositories, Skeletal uses what we call a Simple URL Repository which can be 
+any `file:` or `http(s):` URL location that contains templates and a 
+`skelatal-manifest.txt` file that your computer has read-access to. You can find 
+More information about setting up repositories in the [Skeletal README](https://github.com/cbmarcum/skeletal/blob/main/README.md).
 
 ## Template engines
 
