@@ -17,14 +17,14 @@ The examples will follow the projects used in the guide.
 5. Build a distribution.
 6. Run the application.
 
-## Install a Template in Cache
+## Installing a Template in Cache
 When templates are first used from a repository they are copied to the Skeletal 
 cache `$HOME/./skeletal/templates` but you can install them directly with the 
 `installTemplate<template name>` task from `my-lzb-templates`
 
     $ ./gradlew installTemplateSimpleJavaSpockGradle
 
-## Create a Test Project
+## Creating a Test Project
 Use the installed `simple-java-spock-gradle` version `0.1.0` template to create 
 a `my-java-app` project with group `net.codebuilders`, archiveId `java-app`, and 
 version `1.0-SNAPSHOT`. We used the script binding variable `artifactId` for 
@@ -33,7 +33,11 @@ application command in the template. From a directory to create a test project i
 
     $ skeletal create simple-java-spock-gradle 0.1.0 my-java-app -Pgroup=net.codebuilders -ParchiveId=java-app -Pversion=1.0-SNAPSHOT
 
-## Run Tests
+Note that you have to specify the version of the template to install, otherwise
+Skeletal will look up the latest version online and either say the template
+doesn't exist, or use whatever the latest version is (not your development version).
+
+## Running Tests
 Change to application directory and run tests:
 
     $ cd my-java-app/
@@ -42,7 +46,7 @@ Change to application directory and run tests:
 
 You can see the test report in `app/build/reports/tests/test/index.html`
 
-## Build and Run the Distribution
+## Building and Running the Distribution
 The `instalDist` task will create an "installed" unpacked distribution within the 
 build.
 
@@ -57,6 +61,6 @@ Run the application using the `java-app` script.
     $ bin/java-app
     Hello World!
 
-## Cleanup
+## Cleaning Up
 To prepare for more development and testing you can delete the test application 
 and the template from the Skeletal cache.

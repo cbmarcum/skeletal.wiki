@@ -1,5 +1,5 @@
 ## Credits
-This guide was copied from the original Lazybones [Template Developer's Guide](https://github.com/pledbrook/lazybones/wiki/Template-developers-guide) by Peter Ledbrook and updated for this Skeletal fork of that project.
+This guide was copied from the original Lazybones [Template Developers Guide](https://github.com/pledbrook/lazybones/wiki/Template-developers-guide) by Peter Ledbrook and updated for this Skeletal fork of that project.
 
 ## Introduction
 
@@ -200,7 +200,7 @@ take next with the new project. Add this to the file:
     ```
 
 Although the README is not required, you really should include one. It doesn't 
-have to be Markdown either or have a file extension. We just happen to like the 
+have to be [Markdown](https://www.markdownguide.org/) either or have a file extension. We just happen to like the 
 Markdown syntax and the way that GitHub handles files with an `md` extension.
 
 We didn't include it here, but we often include a graphical view of the 
@@ -449,7 +449,7 @@ on all the files that have variables to replace.
 Finally, we rename our sources to move them into the package directory structure and 
 then rename the application class and test class.
 
-Test the template again [install the template](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#install-a-template-in-cache) 
+To test, [install the template](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#install-a-template-in-cache) 
 again, [create the test project](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#create-a-test-project) 
 per the instructions, [build and run the distribution](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#build-and-run-the-distribution)
 and then [cleanup](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#cleanup)
@@ -460,7 +460,7 @@ Once the template is ready, it's time to publish it.
 ### Packaging, Installing and Publishing
 
 There are three steps to publishing a template, each of which can be accomplished 
-with a simple task provided by the build:
+with a simple task provided by the [Skeletal Gradle Plugin](https://github.com/cbmarcum/skeletal-gradle-plugin):
 
 * packaging - zipping up the template directory
 * installing - putting the template package into the local Skeletal template cache
@@ -479,25 +479,16 @@ The relevant Gradle tasks are:
 The packaging tasks aren't often used, so we'll skip over those right now. But 
 installing the templates in your local cache is important so that you can easily 
 test them before publication. You can do this on a per-template basis, or simply 
-install all the templates in your `templates` directory.
+install all the templates from your `templates` directory.
 
-So if you want to execute a task for a particular template, what is `<Name>` in 
-the above tasks? It's derived from the name of the template, which comes from 
+If you want to execute a task for a particular template, the `<Name>` in 
+the above tasks is derived from the name of the template, which comes from 
 the directory name. In our case, the template name is `simple-java-spock-gradle`. 
 To use this name in the Gradle tasks, we simply camel-case it: 
 `SimpleJavaSpockGradle`. Of course, this means your directories should use 
 hyphenated notation rather than camel-case.
 
-Installing the `simple-java-spock-gradle` template in the local cache then 
-becomes a case of:
-
-    ./gradlew installTemplateSimpleJavaSpockGradle
-
-which can then be tested with
-
-    skeletal create simple-java-spock-gradle 1.0-SNAPSHOT my-java-app -Pgroup=uk.co.cacoethes -Pversion=0.1
-
-Note that you have to specify the version of the template to install, otherwise Lazybones will look up the latest version online and either say the template doesn't exist, or use whatever the latest version is (not your development version).
+See [installing a template in cache](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#install-a-template-in-cache).
 
 If the rules for converting between camel-case and hyphenated forms don't suit your template name, for example if you separate numbers with hyphens ('javaee-7'), then you can use hyphens in the task name:
 
