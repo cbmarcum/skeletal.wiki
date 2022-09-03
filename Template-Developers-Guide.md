@@ -451,7 +451,7 @@ then rename the application class and test class.
 
 Test the template again [install the template](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#install-a-template-in-cache) 
 again, [create the test project](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#create-a-test-project) 
-per the instructions, [build and run the distribution]()https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#build-and-run-the-distribution
+per the instructions, [build and run the distribution](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#build-and-run-the-distribution)
 and then [cleanup](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#cleanup)
 the cache and test project.
 
