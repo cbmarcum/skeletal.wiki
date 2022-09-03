@@ -278,7 +278,7 @@ value to use if the user hits enter without providing a value.  The third is a
 property name in the script binding that if provided on the command line will 
 be used instead of prompting the user for one.
 
-To try the template, [install the template to cache](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#install-a-template-in-cache)
+To try the template, [install the template to cache](https://github.com/cbmarcum/skeletal/wiki/Template-Testing-Companion#installing-a-template-in-cache)
 
 Passing parameters to the script binding looks like `-P<param>=<value>`
 
