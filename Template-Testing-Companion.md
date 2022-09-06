@@ -22,7 +22,7 @@ When templates are first used from a repository they are copied to the Skeletal
 cache `$HOME/./skeletal/templates` but you can install them directly with the 
 `installTemplate<template name>` task from `my-lzb-templates`
 
-    $ ./gradlew installTemplateSimpleJavaSpockGradle
+    ./gradlew installTemplateSimpleJavaSpockGradle
 
 ## Creating a Test Project
 Use the installed `simple-java-spock-gradle` version `0.1.0` template to create 
@@ -31,7 +31,7 @@ version `1.0-SNAPSHOT`. We used the script binding variable `artifactId` for
 the project name in `lazybones.groovy` and used that for the archive name and 
 application command in the template. From a directory to create a test project in:
 
-    $ skeletal create simple-java-spock-gradle 0.1.0 my-java-app -Pgroup=net.codebuilders -ParchiveId=java-app -Pversion=1.0-SNAPSHOT
+    skeletal create simple-java-spock-gradle 0.1.0 my-java-app -Pgroup=net.codebuilders -ParchiveId=java-app -Pversion=1.0-SNAPSHOT
 
 Note that you have to specify the version of the template to install, otherwise
 Skeletal will look up the latest version online and either say the template
@@ -40,9 +40,9 @@ doesn't exist, or use whatever the latest version is (not your development versi
 ## Running Tests
 Change to application directory and run tests:
 
-    $ cd my-java-app/
+    cd my-java-app/
 
-    $ ./gradlew check
+    ./gradlew check
 
 You can see the test report in `app/build/reports/tests/test/index.html`
 
@@ -50,15 +50,15 @@ You can see the test report in `app/build/reports/tests/test/index.html`
 The `instalDist` task will create an "installed" unpacked distribution within the 
 build.
 
-    $ ./gradlew installDist
+    ./gradlew installDist
 
 Change directory into the distribution:
 
-    $ cd app/build/install/java-app
+    cd app/build/install/java-app
 
 Run the application using the `java-app` script.
 
-    $ bin/java-app
+    bin/java-app
     Hello World!
 
 ## Cleaning Up
