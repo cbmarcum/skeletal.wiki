@@ -47,7 +47,7 @@ and you'll get top-level `my-lzb-templates` directory which contains a simple [G
 The `build.gradle` file applies the [Skeletal Gradle Plugin](https://github.com/cbmarcum/skeletal-gradle-plugin) which provides the packaging and publishing commands and some properties needed for publishing.
 
     plugins {
-        id "net.codebuilders.lazybones-templates" version "1.6.1"
+        id "net.codebuilders.lazybones-templates" version "1.6.2"
     }
 
     import uk.co.cacoethes.gradle.tasks.SimpleManifestEntry
@@ -600,7 +600,7 @@ often trivial to create an adapter `TemplateEngine` implementation.
 
 The original Lazybones version of this guide contained examples of using their 
 [Handlebars Template Engine](https://github.com/pledbrook/groovy-handlebars-engine)
-but the JAR is no longer available so the remainder of this TBD it can be replaced.
+but the JAR is no longer available so the remainder of this section is TBD until it can be replaced.
 
 ## Subtemplates 
 
@@ -610,21 +610,30 @@ points to understand are:
 * Subtemplates are similar to project templates but packaged inside a project 
 template zip.
 * A subtemplate can be included in multiple project templates.
-* Subtemplates _only_ take effect when the user runs the `sleletal generate` command.
+* Subtemplates _only_ take effect when the user runs the `skeletal generate` command.
 
-Let's say you want to add a subtemplate for generating `@Entity` classes in a project created from the simple-java template we introduced earlier. Your starting point is to create a new directory for the subtemplate:
+Let's say you want to add a subtemplate for generating `@Entity` classes in a 
+project created from the `simple-java-spock-gradle` template we introduced 
+earlier. Your starting point is to create a new directory for the subtemplate:
 
     templates/subtmpl-entity
 
-Note that although the subtemplate will be going inside the simple-jave template, its directory is at the same level as templates/simple-java. The key is to give the directory name as 'subtmpl-' prefix, as this is what tells the build that it's a subtemplate, resulting in subtmpl-entity being excluded from the *AllTemplates tasks.
+Note that although the subtemplate will be going inside the `simple-java-spock-gradle` 
+template, its directory is at the same level as `templates/simple-java-spock-gradle`. 
+The key is to give the directory name as 'subtmpl-' prefix, as this is what 
+tells the build that it's a subtemplate, resulting in subtmpl-entity being 
+excluded from the `*AllTemplates` tasks.
 
-The contents of a subtemplate source directory look a little like a normal project template, except you are unlikely to include as many files and the README is unnecessary. In this case, we want:
+The contents of a subtemplate source directory look a little like a normal 
+project template, except you are unlikely to include as many files and the 
+README is unnecessary. In this case, we want:
 
 * *VERSION* - the file containing the current version of the subtemplate
 * *lazybones.groovy* - the post-install script
 * *Entity.groovy.gtpl* - the template source file for entity classes
 
-Each of these files behaves in the same way as in a project template, but there are a few subtleties. Consider the template source file for entities:
+Each of these files behaves in the same way as in a project template, but there 
+are a few slight differences. Consider the template source file for entities:
 
     package ${pkg}
 
@@ -635,7 +644,9 @@ Each of these files behaves in the same way as in a project template, but there 
         String name
     }
 
-This references several parameters: `pkg`, `cls`, `parentGroup` and `parentVersion`. Where do these parameters come from? We need to look into the post-install script, lazybones.groovy, to find out:
+This references several parameters: `pkg`, `cls`, `parentGroup` and 
+`parentVersion`. Where do these parameters come from? We need to look into the 
+post-install script `lazybones.groovy`, to find out:
 
     import org.apache.commons.io.FileUtils
     import org.apache.commons.io.FilenameUtils
