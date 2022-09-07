@@ -514,12 +514,6 @@ repository. To do that, you have to configure the build. If you have a look at
 `templateOwner` is used in the manifest file as the template owner or creator. 
 This owner is used for all templates published from this lazybones project.
 
-Since the manifest file is comma seperated, if you have a comma in the owner 
-you need to surround the double-quotes with single-quotes so the double-quotes 
-are included in the manifest like:
-
-    templateOwner = '"Code Builders, LLC"'
-
 To publish the template and create the manifest file:
 
     ./gradlew publishTemplateSimpleJavaSpockGradle
@@ -692,7 +686,10 @@ If you want to include multiple subtemplates, just pass extra arguments to `incl
         template "simple-java" includes "entity", "controller", "view"
     }
 
-There is one final option available to template authors. What if you want to package the entity, controller, and view template files into a single subtemplate package? How would the user be able to specify which type of class he or she wants to generate? The answer is through template qualifiers.
+There is one final option available to template authors. What if you want to 
+package the entity, controller, and view template files into a single 
+subtemplate package? How would the user be able to specify which type of class 
+they want to generate? The answer is through template qualifiers.
 
 Let's say you have an 'artifact' subtemplate that includes Entity.groovy.gtpl, Controller.groovy.gtpl, etc. The user can run the `generate` command like this to determine which artifact type to use:
 

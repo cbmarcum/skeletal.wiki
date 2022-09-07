@@ -8,9 +8,7 @@ repositories, template aliases, and logging level. You can also configure a
 proxy by editing a configuration file.
 
 
-## Running Skeletal
-
-### Installation
+## Installation
 
 Grab the distribution [from our JFrog repo](https://codebuilders.jfrog.io/artifactory/generic/skeletal-app) or use curl:
 
@@ -19,90 +17,159 @@ Grab the distribution [from our JFrog repo](https://codebuilders.jfrog.io/artifa
 Unpack it to a local directory, and then add its 'bin' directory to your `PATH`
 environment variable.
 
-### Finding Available Templates
+## Commands
 
-To see what templates you can install, run
+These are the general usage commands that are used in the form of:
+
+    skeletal <command>
+
+### General Help
+
+You can get an application description and a list of available commands
+
+    skeletal help
+    Skeletal is a command-line based tool for creating basic software projects from templates.
+
+    Available commands:
+
+        create         Creates a new project from a template.
+        config         Allows users to interact with the configuration settings.
+        generate       Generates new files in the current project based on a subtemplate.
+        list           Lists the templates that are available for you to install.
+        info           Displays information about a template, such as latest version, description, etc.
+        help           Displays general help, or help for a specific command.
+
+### Command Help
+
+Commands generally have specific help available using the `--help` argument 
+after the command.
+
+    skeletal <command> --help
+
+Each command described below will begin with the help text and be followed by 
+the examples.
+
+### Listing Available Templates
+
+    skeletal list --help
+    Lists the templates that are available for you to install.
+
+    USAGE: list
+
+    Option      Description
+    ------      -----------                          
+    --cached    Lists the cached templates instead of the remote ones.                   
+    -h, --help  Displays usage.                      
+    --subs      Lists any subtemplates in the current project.
+
+To see what templates you can use from the default and configured repositories 
+as well as configured aliases:
 
     skeletal list
 
-This will list all aliases and remote templates. If you want to see what
-templates you have cached locally, run
+Any remote templates used to create projects from repositories or aliases are 
+copied into the local Skeletal cache `$HOME/.skeletal/templates`. If you want 
+to see what templates you have cached locally, run
 
     skeletal list --cached
 
-In fact, `--cached` is implied if Lazybones can't connect to the internet.
+In fact, `--cached` is implied if Skeletal can't connect to the internet.
 
 Example
 
     skeletal list
-
     Available templates in https://codebuilders.jfrog.io/artifactory/generic/skeletal-templates
 
-    aoo-addin
-    aoo-addin-java
-    aoo-addon
-    aoo-addon-java
-    aoo-client
+        lazybones-project
+        simple-java-spock-gradle
+
+### Template Information
 
 You can also find out more about a template through the `info` command:
 
-    skeletal info <template name>
+    skeletal info --help
+    Displays information about a template, such as latest version, description, etc.
 
-This will print a description of the template and what versions are available
-for it. If you're offline, this will simply display an error message.
+    USAGE: info <template>
+
+    where  template = The name of the project template you want information about
+
+    Option      Description
+    ------      -----------    
+    -h, --help  Displays usage.
 
 Example
 
-    skeletal info aoo-client
+    skeletal info simple-java-spock-gradle
+    Fetching package information for 'simple-java-spock-gradle' from repo
+    Name:        simple-java-spock-gradle
+    Latest:      1.1
+    Description: A simple Java Spock Gradle project template
+    Owner:       Skeletal Project
+    Versions:    1.1
 
-    Fetching package information for 'aoo-client' from repo
-    Name:        aoo-client
-    Latest:      0.3.0
-    Description: Apache OpenOffice Client Template for Groovy
-    Owner:       Code Builders, LLC
-    Versions:    0.3.0
+    More information at https://codebuilders.jfrog.io/artifactory/generic/skeletal-templates/simple-java-spock-gradle-template-1.1.zip
 
-    More information at https://codebuilders.jfrog.io/artifactory/generic/skeletal-templates
-
+`info` only works if you're online and can reach the repository the template 
+resides in since the manifest contains the template information. 
 
 ### Creating Projects
+
+    skeletal create --help
+    Creates a new project from a template.
+
+    USAGE: create <template> <version>? <dir>
+
+    where  template = The name of the project template to use.
+    version  = (optional) The version of the project template to use. Uses the latest version of the template by default.
+    dir      = The name of the directory in which to create the project structure. This can be '.' to mean 'in the current directory.'
+
+    Option      Description
+    ------      -----------                         
+    -P          Add a substitution variable for file filtering.                        
+    -h, --help  Displays usage.                     
+    --spaces    Sets the number of spaces to use for indent in files.                  
+    --with-git  Creates a git repository in the new project.
+
 
 To create a new project, run
 
     skeletal create <template name> <template version> <target directory>
 
-So if you wanted to create a skeleton Apache OpenOffice Client project in a new 'my-aoo-client-app'
+So if you wanted to create a skeleton Java project in a new 'my-java-app'
 directory you would run
 
-    skeletal create aoo-client 0.3.0 my-aoo-client-app
+    skeletal create simple-java-spock-gradle 1.1 my-java-app
 
 The version is optional and if you leave it out, Skeletal will install the
 latest version of the template it can find.
 
-The default templates are listed from Code Builders, LLC's Artifactory account hosted by JFrog at
-https://codebuilders.jfrog.io/artifactory/generic/skeletal-templates. Skeletal searches for
-templates at this URL by default, but you can use other URL repositories by adding some configuration.
-See the Custom Repositories section under Configuration later in this document.
+The default templates are listed from `Code Builders, LLC`'s Artifactory account 
+hosted by JFrog at `https://codebuilders.jfrog.io/artifactory/generic/skeletal-templates`. 
+Skeletal searches for templates at this URL by default, but you can use other 
+URL repositories by adding some configuration. See the Custom Repositories 
+section under Configuration later in this document.
 
 You're not limited to only the default repository as you can install templates directly from
 a URL also:
 
-    skeletal create https://codebuilders.jfrog.io/artifactory/generic/skeletal-templates/aoo-client-0.3.0.zip my-aoo-client-app
+    skeletal create https://codebuilders.jfrog.io/artifactory/generic/openoffice-templates/aoo-client-template-0.3.0.zip my-aoo-client-app
 
-Of course, it can be pretty laborious copying and pasting URLs around, so Skeletal
-allows you to configure aliases for URLs that you use frequently. By adding the
-following configuration to your Skeletal settings file, `~/.skeletal/config.groovy`
-(see below for more details on this), you can install the template by name:
+Of course, it can be pretty laborious copying and pasting URLs around, so 
+Skeletal allows you to configure aliases for URLs that you use frequently. 
+By adding the following configuration to your Skeletal settings file, 
+`~/.skeletal/config.groovy` (see below for more details on this), you can 
+install the template by name:
 
     templates {
         mappings {
-            myTmpl = "https://codebuilders.jfrog.io/artifactory/generic/skeletal-templates/aoo-client-0.3.0.zip"
+            myTmpl = "https://codebuilders.jfrog.io/artifactory/generic/openoffice-templates/aoo-client-template-0.3.0.zip"
         }
     }
 
 In other words, you could now run
 
-    skeletal create myTmpl my-app
+    skeletal create myTmpl my-aoo-client-app
 
 Note that when using the URL option, there is no need to specify a version. You
 should also be aware that mappings take precedence, i.e. if a mapping has the
@@ -114,7 +181,7 @@ creates the specified directory and puts the initial project in there. If you
 want to unpack a template in the current directory instead, for example if you
 have already created the project directory, then just pass '.' as the directory:
 
-    skeletal create ratpack .
+    skeletal create myTmpl .
 
 Once you have created a new project from a template, you may notice that the
 project directory contains a .lazybones sub-directory. You may delete this, but
@@ -128,12 +195,14 @@ There is also the problem of scripting and automation when you want to create
 a project without user intervention. The solution to both these issues is to
 pass the values on the command line:
 
-    skeletal create ratpack 1.2.0 ratapp -Pgroup=org.example -Ppackage=org.example.myapp
+    skeletal create simple-java-spock-gradle 0.1.0 my-java-app -Pgroup=net.codebuilders -ParchiveId=java-app -Ppackage=net.codebuilders.app -Pversion=1.0-SNAPSHOT -PclassName=MyJavaApp
 
 The `-P` option allows you to pass property values into the project templates
 without user intervention. The key is to know what the property names are, and
 that comes down to the project template. At the moment, the best way to find out
-what those properties are is to look at the post-install script itself.
+what those properties are is to look at the post-install script if you have 
+the source or they can be found in a created project under 
+`./lazybones/stored-params.properties`
 
 The last option to mention is `--with-git` which will automatically create a
 new git repository in the project directory. The only requirement is that you
@@ -154,7 +223,7 @@ generating the corresponding controller file in your project. You can reuse the
 command to create as many controllers as you need.
 
 As with the `create` command, you can also pass in property values on the command
-line if the subtemplate is parameterised:
+line if the subtemplate is parameterized:
 
     skeletal generate controller -Ppackage=org.example.myapp -Pclass=Book
 
