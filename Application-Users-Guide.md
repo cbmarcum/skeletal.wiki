@@ -195,7 +195,7 @@ There is also the problem of scripting and automation when you want to create
 a project without user intervention. The solution to both these issues is to
 pass the values on the command line:
 
-    skeletal create simple-java-spock-gradle 0.1.0 my-java-app -Pgroup=net.codebuilders -ParchiveId=java-app -Ppackage=net.codebuilders.app -Pversion=1.0-SNAPSHOT -PclassName=MyJavaApp
+    skeletal create simple-java-spock-gradle 1.1 my-java-app -Pgroup=net.codebuilders -ParchiveId=java-app -Ppackage=net.codebuilders.app -Pversion=1.0-SNAPSHOT -PclassName=MyJavaApp
 
 The `-P` option allows you to pass property values into the project templates
 without user intervention. The key is to know what the property names are, and
@@ -209,6 +209,19 @@ new git repository in the project directory. The only requirement is that you
 have the `git` command on your path.
 
 ### Subtemplates
+
+    skeletal generate --help
+    Generates new files in the current project based on a subtemplate.
+
+    USAGE: generate <template>
+
+    where  template = The name of the subtemplate to use.
+
+    Option      Description
+    ------      -----------                         
+    -P          Add a substitution variable for file filtering.                        
+    -h, --help  Displays usage.                     
+    --spaces    Sets the number of spaces to use for indent in files.
 
 Project templates can incorporate subtemplates.
 Imagine that you have just created a new web application project from a template

@@ -713,7 +713,7 @@ The user can even pass extra qualifiers simply by separating them with `::`:
 
 This is why `tmplQualifiers` is a list. It retains the order that the qualifiers are specified on the command line.
 
-*Note* qualifiers should not be used for general parameterisation such as packages and class names. Think carefully before supporting more than a single qualifier.
+*Note* qualifiers should not be used for general parameterization such as packages and class names. Think carefully before supporting more than a single qualifier.
 
 ## Post install script in-depth
 
